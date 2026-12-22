@@ -1,21 +1,11 @@
 import {
-  HeroSection,
-  WhatYouSeeSection,
-  ProductPreviewSection,
-  TailorDemoSection,
-  TrustSection,
-  FAQSection,
+  DemoBooking,
 } from "@/components/book-demo";
 
 export default function BookDemoPage() {
   return (
     <main>
-      <HeroSection />
-      <WhatYouSeeSection />
-      <ProductPreviewSection />
-      <TailorDemoSection />
-      <TrustSection />
-      <FAQSection />
+      <DemoBooking />
     </main>
   );
 }
