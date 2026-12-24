@@ -57,17 +57,18 @@ import {
 import type { LucideIcon } from "lucide-react";
 
 /**
- * Top-level nav items.
+ * Top-level nav items (main bar).
  * Items with `hasMenu: true` open a mega menu / mobile accordion.
  * "Pricing" is a plain link: no dropdown, it goes straight to /pricing.
+ * Matches design: Platform, Products, Solutions, Industries, Trust Center, Resources, Pricing
  */
 const navItems = [
   { label: "Platform", href: "/platform", hasMenu: true },
+  { label: "Products", href: "/zoiko-tech", hasMenu: true },
   { label: "Solutions", href: "/solutions", hasMenu: true },
   { label: "Industries", href: "/industries", hasMenu: true },
-  { label: "Trust", href: "/trust", hasMenu: true },
+  { label: "Trust Center", href: "/trust", hasMenu: true },
   { label: "Resources", href: "/resources", hasMenu: true },
-  { label: "Company", href: "/company", hasMenu: true },
   { label: "Pricing", href: "/pricing", hasMenu: false },
 ] as const;
 
@@ -135,7 +136,7 @@ type MegaMenuData = {
   columns: MegaColumn[];
   /** Dark featured panel on the right (Platform / Solutions / Industries) */
   panel?: MegaPanelData;
-  /** Illustration image on the right (Trust / Resources / Company) */
+  /** Illustration image on the right (Trust Center / Resources) */
   image?: MegaImageData;
 };
 
@@ -165,7 +166,7 @@ const linkProps = (href: string) =>
 /*  Values can be internal ("/security") or external ("https://...")   */
 /* ------------------------------------------------------------------ */
 const editableLinks = {
-  /* Trust menu -> ADDITIONAL RESOURCES */
+  /* Trust Center menu -> ADDITIONAL RESOURCES */
   trustAdditionalResources: [
     { label: "Security Whitepapers", href: "/security-overview" },
     { label: "Compliance Reports", href: "/compliance-overview" },
@@ -187,19 +188,15 @@ const editableLinks = {
     { label: "Product Updates", href: "/product-roadmap" },
   ],
 
-  /* Company menu -> QUICK LINKS */
+  /* Products menu uses original Company section pages */
   companyQuickLinks: [
     { label: "Company Overview", href: "/company" },
     { label: "Leadership Team", href: "/leadership-teams" },
     { label: "Partner Program", href: "/partners" },
     { label: "Investor Resources", href: "/resources-center" },
-    {
-      label: "Sustainability Reports",
-      href: "/sustainability",
-    },
+    { label: "Sustainability Reports", href: "/sustainability" },
   ],
 
-  /* Company menu -> FEATURED cards */
   companyFeatured: {
     globalPresence: { href: "/about" },
     impact: { href: "/founders-vision" },
@@ -315,6 +312,110 @@ const megaMenus: Record<MenuLabel, MegaMenuData> = {
       primaryCta: { label: "Explore Platform", href: "/platform" },
       secondaryCta: { label: "Take Demo", href: "/book-demo" },
       illustration: "platform",
+    },
+  },
+
+  /* ------------------------------ PRODUCTS ------------------------------ */
+  /* Uses original Company section pages only (per project data) */
+  Products: {
+    basePath: "/company",
+    columns: [
+      {
+        heading: "ABOUT US",
+        items: [
+          {
+            title: "About ZoikoSuite",
+            desc: "Our mission, business and what we are building.",
+            icon: Building2,
+            href: "/about",
+          },
+          {
+            title: "Founder's Vision",
+            desc: "The ideas, values and beliefs that shape Zoiko.",
+            icon: Eye,
+            href: "/founders-vision",
+          },
+          {
+            title: "Leadership",
+            desc: "The people guiding our strategy and growth.",
+            icon: Users,
+            href: "/leadership",
+          },
+          {
+            title: "Partners",
+            desc: "Our ecosystem of strategic partners.",
+            icon: Activity,
+            href: "/partners",
+          },
+          {
+            title: "Careers",
+            desc: "Build what's next with us.",
+            icon: Briefcase,
+            href: "/careers",
+          },
+        ],
+      },
+      {
+        heading: "COMPANY INSIGHTS",
+        items: [
+          {
+            title: "Newsroom",
+            desc: "Latest news, announcements and company updates.",
+            icon: Newspaper,
+            href: "/newsroom",
+          },
+          {
+            title: "Zoiko Tech",
+            desc: "Our technology, innovation and engineering capabilities.",
+            icon: Cpu,
+            href: "/zoiko-tech",
+          },
+          {
+            title: "Zoiko Group",
+            desc: "Our parent organisation and group companies.",
+            icon: Building2,
+            href: "/zoiko-group",
+          },
+          {
+            title: "Investor Relations",
+            desc: "Financial information, updates and investor resources.",
+            icon: LucideBarChart2,
+            href: "/investor-relations",
+          },
+          {
+            title: "Sustainability",
+            desc: "Our commitment to a more sustainable and inclusive future.",
+            icon: Leaf,
+            href: "/sustainability",
+          },
+        ],
+      },
+      {
+        heading: "QUICK LINKS",
+        links: editableLinks.companyQuickLinks,
+        extra: {
+          heading: "FEATURED",
+          cards: [
+            {
+              title: "Our Global Presence",
+              desc: "Offices, locations and local teams.",
+              icon: Globe,
+              href: editableLinks.companyFeatured.globalPresence.href,
+            },
+            {
+              title: "Our Impact",
+              desc: "People, planet and long-term value.",
+              icon: ShieldCheck,
+              href: editableLinks.companyFeatured.impact.href,
+            },
+          ],
+        },
+      },
+    ],
+    image: {
+      src: "/navbar/3.png",
+      alt: "Company illustration",
+      wrapperClassName: "w-[230px]",
     },
   },
 
@@ -506,8 +607,8 @@ const megaMenus: Record<MenuLabel, MegaMenuData> = {
     },
   },
 
-  /* -------------------------------- TRUST ------------------------------- */
-  Trust: {
+  /* ----------------------------- TRUST CENTER --------------------------- */
+  "Trust Center": {
     basePath: "/trust",
     columns: [
       {
@@ -691,109 +792,6 @@ const megaMenus: Record<MenuLabel, MegaMenuData> = {
       src: "/navbar/2.png",
       alt: "Resources illustration",
       wrapperClassName: "w-[290px]",
-    },
-  },
-
-  /* ------------------------------- COMPANY ------------------------------ */
-  Company: {
-    basePath: "/company",
-    columns: [
-      {
-        heading: "ABOUT US",
-        items: [
-          {
-            title: "About ZoikoSuite",
-            desc: "Our mission, business and what we are building.",
-            icon: Building2,
-            href: "/about",
-          },
-          {
-            title: "Founder's Vision",
-            desc: "The ideas, values and beliefs that shape Zoiko.",
-            icon: Eye,
-            href: "/founders-vision",
-          },
-          {
-            title: "Leadership",
-            desc: "The people guiding our strategy and growth.",
-            icon: Users,
-            href: "/leadership",
-          },
-          {
-            title: "Partners",
-            desc: "Our ecosystem of strategic partners.",
-            icon: Activity,
-            href: "/partners",
-          },
-          {
-            title: "Careers",
-            desc: "Build what's next with us.",
-            icon: Briefcase,
-            href: "/careers",
-          },
-        ],
-      },
-      {
-        heading: "COMPANY INSIGHTS",
-        items: [
-          {
-            title: "Newsroom",
-            desc: "Latest news, announcements and company updates.",
-            icon: Newspaper,
-            href: "/newsroom",
-          },
-          {
-            title: "Zoiko Tech",
-            desc: "Our technology, innovation and engineering capabilities.",
-            icon: Cpu,
-            href: "/zoiko-tech",
-          },
-          {
-            title: "Zoiko Group",
-            desc: "Our parent organisation and group companies.",
-            icon: Building2,
-            href: "/zoiko-group",
-          },
-          {
-            title: "Investor Relations",
-            desc: "Financial information, updates and investor resources.",
-            icon: LucideBarChart2,
-            href: "/investor-relations",
-          },
-          {
-            title: "Sustainability",
-            desc: "Our commitment to a more sustainable and inclusive future.",
-            icon: Leaf,
-            href: "/sustainability",
-          },
-        ],
-      },
-      {
-        heading: "QUICK LINKS",
-        links: editableLinks.companyQuickLinks,
-        extra: {
-          heading: "FEATURED",
-          cards: [
-            {
-              title: "Our Global Presence",
-              desc: "Offices, locations and local teams.",
-              icon: Globe,
-              href: editableLinks.companyFeatured.globalPresence.href,
-            },
-            {
-              title: "Our Impact",
-              desc: "People, planet and long-term value.",
-              icon: ShieldCheck,
-              href: editableLinks.companyFeatured.impact.href,
-            },
-          ],
-        },
-      },
-    ],
-    image: {
-      src: "/navbar/3.png",
-      alt: "Company illustration",
-      wrapperClassName: "w-[230px]",
     },
   },
 };
@@ -1662,6 +1660,32 @@ function MobileDrawer({
                   );
                 })}
               </ul>
+
+              {/* Top-bar links mirrored in mobile drawer */}
+              <div className="mt-4 pt-4 border-t border-[#EAEEF4]">
+                <p className="px-1 mb-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-[#9AA6B5]">
+                  Company
+                </p>
+                <ul className="flex flex-col">
+                  {[
+                    { label: "Company", href: "/company" },
+                    { label: "Partners", href: "/partners" },
+                    { label: "Support", href: "/support-center" },
+                    { label: "Contact sales", href: "/contact-sales" },
+                  ].map((link) => (
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
+                        onClick={onClose}
+                        className="flex items-center justify-between gap-2 px-3 py-3 rounded-lg text-sm font-normal font-['Inter'] text-[#12365E] hover:bg-[#F4F7FB] hover:text-[#C0872B] transition-colors"
+                      >
+                        <span>{link.label}</span>
+                        <LuChevronRight className="shrink-0 w-3.5 h-3.5 text-[#9AA6B5]" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
             {/* Sticky footer actions */}
@@ -1827,26 +1851,69 @@ export default function Navbar() {
           isScrolled ? "shadow-md" : "shadow-none"
         }`}
       >
+        {/* ============ TOP UTILITY BAR (matches design) ============ */}
+        <div className="hidden lg:block w-full bg-[#0A1B2E]">
+          <div className="w-full max-w-[1440px] mx-auto flex items-center justify-between h-10 px-6 xl:px-10 min-[1400px]:px-[80px]">
+            <Link
+              href="/global-coverage"
+              className="inline-flex items-center gap-2 text-[13px] font-medium font-['Inter'] text-white hover:text-white/90 transition-colors"
+            >
+              <Globe
+                className="w-3.5 h-3.5 text-[#D4A84B]"
+                strokeWidth={2.25}
+              />
+              <span>Global coverage</span>
+            </Link>
+
+            <div className="flex items-center gap-5 text-[13px] font-medium font-['Inter']">
+              <Link
+                href="/company"
+                className="text-white/90 hover:text-white transition-colors"
+              >
+                Company
+              </Link>
+              <Link
+                href="/partners"
+                className="text-white/90 hover:text-white transition-colors"
+              >
+                Partners
+              </Link>
+              <Link
+                href="/support-center"
+                className="text-white/90 hover:text-white transition-colors"
+              >
+                Support
+              </Link>
+              <span className="h-3.5 w-px bg-white/30" aria-hidden="true" />
+              <Link
+                href="/contact-sales"
+                className="text-[#D4A84B] hover:text-[#E8C06A] transition-colors"
+              >
+                Contact sales
+              </Link>
+            </div>
+          </div>
+        </div>
+
         <div className="w-full max-w-[1440px] mx-auto relative overflow-visible flex flex-col items-center">
-          {/* ============ DESKTOP TOP ROW (lg and up) ============ */}
-          {/* Padding/gaps scale down below 1400px so 7 items + controls never overlap */}
-          <div className="hidden lg:flex w-full h-24 items-center justify-between gap-2 px-5 xl:px-10 min-[1400px]:px-[110px] relative z-20 bg-[#FFFFFF]">
+          {/* ============ DESKTOP MAIN BAR (lg and up) ============ */}
+          <div className="hidden lg:flex w-full h-[72px] items-center justify-between gap-4 px-6 xl:px-10 min-[1400px]:px-[80px] relative z-20 bg-[#FFFFFF]">
             {/* Brand Logo Image */}
             <Link href="/" className="flex items-center shrink-0">
               <div className="relative">
                 <Image
                   src="/zoikosuite-logo.webp"
                   alt="Zoiko Suite Logo"
-                  width={200}
-                  height={34}
-                  className="object-contain object-left w-[160px] xl:w-[200px] h-auto"
+                  width={180}
+                  height={36}
+                  className="object-contain object-left w-[150px] xl:w-[180px] h-auto"
                   priority
                 />
               </div>
             </Link>
 
-            {/* Navigation Links */}
-            <div className="flex items-center gap-0 xl:gap-2 min-[1400px]:gap-4 whitespace-nowrap">
+            {/* Navigation Links — chevron on dropdown items, open on hover */}
+            <div className="flex items-center gap-1 xl:gap-2 2xl:gap-3 whitespace-nowrap">
               {navItems.map((item) => {
                 const label = item.label;
 
@@ -1855,17 +1922,15 @@ export default function Navbar() {
                   return (
                     <div
                       key={label}
-                      className="flex flex-col justify-start items-start relative"
+                      className="relative"
                       onMouseEnter={closeMenuNow}
                     >
                       <Link
                         href={item.href}
                         onClick={() => setActiveMenu(null)}
-                        className="min-h-11 px-1.5 xl:px-2 py-3.5 rounded-lg inline-flex justify-start items-center hover:bg-[#EAEEF4]/50 transition-colors duration-150"
+                        className="px-2.5 py-2 rounded-md inline-flex items-center text-[14px] font-medium font-['Inter'] text-[#12365E] hover:text-[#0A1B2E] transition-colors duration-150"
                       >
-                        <span className="text-center justify-center text-[#12365E] text-sm font-medium font-['Inter']">
-                          {label}
-                        </span>
+                        {label}
                       </Link>
                     </div>
                   );
@@ -1874,25 +1939,22 @@ export default function Navbar() {
                 return (
                   <div
                     key={label}
-                    className="flex flex-col justify-start items-start relative"
+                    className="relative"
                     onMouseEnter={() => openMenu(label)}
                     onMouseLeave={scheduleClose}
                   >
                     <Link
                       href={item.href}
                       onClick={() => setActiveMenu(null)}
-                      className="min-h-11 px-1.5 xl:px-2 py-3.5 rounded-lg inline-flex justify-start items-center gap-1.5 hover:bg-[#EAEEF4]/50 transition-colors duration-150"
+                      className="px-2.5 py-2 rounded-md inline-flex items-center gap-1 text-[14px] font-medium font-['Inter'] text-[#12365E] hover:text-[#0A1B2E] transition-colors duration-150"
                     >
-                      <span className="text-center justify-center text-[#12365E] text-sm font-medium font-['Inter']">
-                        {label}
-                      </span>
-                      <div className="pb-px inline-flex flex-col justify-start items-center">
-                        <LuChevronDown
-                          className={`w-[9px] h-[9px] text-[#9AA6B5] transition-transform duration-150 ${
-                            activeMenu === label ? "rotate-180" : ""
-                          }`}
-                        />
-                      </div>
+                      <span>{label}</span>
+                      <LuChevronDown
+                        className={`w-3 h-3 text-[#6B7A8D] transition-transform duration-150 ${
+                          activeMenu === label ? "rotate-180" : ""
+                        }`}
+                        strokeWidth={2.5}
+                      />
                     </Link>
                   </div>
                 );
@@ -1900,33 +1962,40 @@ export default function Navbar() {
             </div>
 
             {/* Right Side Controls */}
-            <div className="pl-2 xl:pl-4 flex items-center gap-1 xl:gap-2 shrink-0">
+            <div className="flex items-center gap-3 shrink-0">
               {/* Search Icon Button */}
               <button
+                type="button"
                 suppressHydrationWarning
                 aria-label="Search"
-                className="w-11 h-11 px-1.5 py-px rounded-[10px] flex justify-center items-center hover:bg-[#EAEEF4]/50 transition-colors"
+                className="w-9 h-9 flex justify-center items-center rounded-md hover:bg-[#F4F7FB] transition-colors"
               >
-                <LuSearch className="w-5 h-5 text-[#12365E]" />
+                <LuSearch
+                  className="w-[18px] h-[18px] text-[#12365E]"
+                  strokeWidth={2}
+                />
               </button>
 
-              {/* Sign in Link */}
+              {/* Sign in — same navy as nav links (per design) */}
               <a
                 href="/sign-in"
-                className="min-h-11 px-2 xl:px-3 py-2.5 flex justify-start items-center whitespace-nowrap text-[#9AA6B5] text-sm font-medium font-['Inter'] leading-6 hover:text-[#12365E] transition-colors"
+                className="px-2 py-2 text-[14px] font-medium font-['Inter'] text-[#12365E] hover:text-[#0A1B2E] transition-colors whitespace-nowrap"
               >
                 Sign in
               </a>
 
-              {/* Book Demo CTA Button */}
+              {/* Book Demo CTA — solid gold pill */}
               <a
                 href="/book-demo"
-                className="min-h-12 px-3.5 py-3 bg-[#C0872B] rounded-[999px] border border-[#C0872B] flex justify-center items-center gap-2.5 whitespace-nowrap hover:bg-[#A9761F] hover:border-[#A9761F] transition-colors"
+                className="h-10 px-5 bg-[#C9972E] rounded-full flex justify-center items-center gap-2 whitespace-nowrap hover:bg-[#B88724] transition-colors shadow-sm"
               >
-                <span className="justify-center text-[#FFFFFF] text-sm font-semibold font-['Inter'] leading-5">
+                <span className="text-white text-[14px] font-semibold font-['Inter'] leading-none">
                   Book demo
                 </span>
-                <LuArrowRight className="w-3.5 h-3.5 text-[#FFFFFF] stroke-[2.5]" />
+                <LuArrowRight
+                  className="w-3.5 h-3.5 text-white"
+                  strokeWidth={2.5}
+                />
               </a>
             </div>
           </div>
@@ -1969,7 +2038,7 @@ export default function Navbar() {
             </div>
           </div>
 
-          {/* ============ DESKTOP MEGA MENUS (lg and up) ============ */}
+          {/* ============ DESKTOP MEGA MENUS (lg and up) — visible on hover ============ */}
           <AnimatePresence>
             {currentMenu && (
               <motion.div
@@ -1992,8 +2061,12 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Spacer so fixed nav never overlaps page content. Matches mobile (h-16/h-20) and desktop (h-24) nav heights. */}
-      <div className="h-16 sm:h-20 lg:h-24" aria-hidden="true" />
+      {/* Spacer so fixed nav never overlaps page content.
+          Desktop: top bar (h-10) + main bar (h-[72px]); Mobile: main bar only (h-16/h-20). */}
+      <div
+        className="h-16 sm:h-20 lg:h-[calc(2.5rem+72px)]"
+        aria-hidden="true"
+      />
 
       {/* ============ MOBILE DRAWER MENU (below lg) ============ */}
       <MobileDrawer
