@@ -1,31 +1,18 @@
 import Link from "next/link";
 import Image from "next/image";
-import { FaGithub, FaLinkedin, FaYoutube, FaXTwitter } from "react-icons/fa6";
-import {
-  LuGlobe,
-  LuRss,
-  LuCopyright,
-  LuBuilding2,
-  LuSettings,
-  LuFileBadge,
-  LuScale,
-  LuUsers,
-} from "react-icons/lu";
 
 /**
  * ZoikoSuite site footer.
+ * Implemented from Figma "Updated Footer" (node 2091:757).
  *
- * Palette (from design spec):
- *  --azure-ink     #08222F  background
- *  --azure-accent   #1A4670  borders / hover accents
- *  --azure-neutral  #3D3D3D  neutral fallback
- *  --azure-white    #FFFFFF  base for all "color-azure-NN" text/border
- *                           tokens below, which are just white at
- *                           different opacities (e.g. azure-63-2 =
- *                           white/63.2%).
- *
- * Layout is rebuilt as responsive flex/grid; the original was
- * absolutely-positioned Figma output.
+ * Palette:
+ *  - Dark surface:        #081F2F
+ *  - Headquarters surface:#11374C
+ *  - Top gold rule:       #C4A356
+ *  - HQ gold rule:        #9E9774
+ *  - Gold accent / CTA:   #CFA855 / #CCA347
+ *  - Section divider:     #2E4757
+ *  - HQ column divider:   #3B6074
  */
 
 // ---------------------------------------------------------------------------
@@ -35,186 +22,234 @@ import {
 type FooterLink = { label: string; href: string };
 type FooterColumn = { title: string; links: FooterLink[] };
 
-const NAV_COLUMNS: FooterColumn[] = [
+const NAV_ROW_ONE: FooterColumn[] = [
   {
     title: "Platform",
     links: [
       { label: "Platform overview", href: "/platform-overview" },
       { label: "How ZoikoSuite works", href: "/how-it-works" },
-      { label: "Governed Business", href: "/governed-business-operations" },
       {
-        label: "Operating Intelligence",
-        href: "/operating-intelligence",
+        label: "Governed business operations",
+        href: "/governed-business-operations",
       },
+      { label: "Operating intelligence", href: "/operating-intelligence" },
+      { label: "Why ZoikoSuite is not an ERP", href: "/not-an-erp" },
+      { label: "Platform tour", href: "/platform-tour" },
+      { label: "Governance platform", href: "/governance-platform" },
+      { label: "Platform foundation", href: "/platform-foundation" },
+      { label: "Deployment options", href: "/deployment-options" },
+      { label: "Migration & shadow mode", href: "/migration-shadow-mode" },
+      { label: "Product roadmap", href: "/product-roadmap" },
+      { label: "Integrations & APIs", href: "/platform-foundation" },
+    ],
+  },
+  {
+    title: "Products",
+    links: [
+      { label: "All products & core modules", href: "/core-modules" },
+      { label: "Accounting & general ledger", href: "/core-modules" },
+      { label: "Accounts payable", href: "/core-modules" },
+      { label: "Accounts receivable", href: "/core-modules" },
+      { label: "Treasury & cash management", href: "/core-modules" },
+      { label: "Tax management", href: "/tax-ladder" },
+      { label: "Payroll", href: "/workforce-and-payroll" },
+      { label: "Human resources", href: "/workforce-and-payroll" },
+      { label: "Contracts & legal operations", href: "/core-modules" },
       {
-        label: "Why ZoikoSuite Is Not an ERP",
-        href: "/not-an-erp",
+        label: "Procurement & commercial operations",
+        href: "/core-modules",
       },
-      { label: "Platform Tour", href: "/platform-tour" },
-      { label: "Product Roadmap", href: "/product-roadmap" },
-      { label: "Deployment Options", href: "/deployment-options" },
-      { label: "Core Modules", href: "/core-modules" },
-      { label: "Governance Platform", href: "/governance-platform" },
-      { label: "Platform Foundation", href: "/platform-foundation" },
-      {
-        label: "Migration & Shadow Mode",
-        href: "/migration-shadow-mode",
-      },
+      { label: "Compliance & obligations", href: "/compliance-ladder" },
+      { label: "Evidence & audit", href: "/evidence-architecture" },
     ],
   },
   {
     title: "Solutions",
     links: [
-      { label: "Leadership Teams", href: "/leadership-teams" },
+      { label: "All solutions", href: "/solutions" },
+      { label: "Leadership teams", href: "/leadership-teams" },
       { label: "CFOs", href: "/cfos" },
-      { label: "General Counsel", href: "/general-counsel" },
+      { label: "General counsel", href: "/general-counsel" },
+      { label: "Workforce leaders", href: "/chro" },
+      { label: "Technology leaders", href: "/cio" },
       {
-        label: "Solve Critical Challenges",
+        label: "Critical business challenges",
         href: "/solve-critical-challenges",
       },
-      {
-        label: "Modernize Operations",
-        href: "/modernize-operations",
-      },
-      { label: "Organization Type", href: "/organization-type" },
-      { label: "Expansion", href: "/expansion" },
-      { label: "Executive Resources", href: "/executive-resources" },
-      { label: "Customer Stories", href: "/customer-stories" },
-      { label: "Solution Brief", href: "/solution-brief" },
+      { label: "Modernize operations", href: "/modernize-operations" },
+      { label: "Organization types", href: "/organization-type" },
+      { label: "Cross-border expansion", href: "/expansion" },
+      { label: "Executive resources", href: "/executive-resources" },
+      { label: "Solution brief", href: "/solution-brief" },
     ],
   },
   {
     title: "Industries",
     links: [
-      { label: "Financial Service", href: "/financial-service" },
+      { label: "Financial services", href: "/financial-service" },
       { label: "Banking", href: "/banking" },
       { label: "Insurance", href: "/insurance" },
       { label: "Healthcare", href: "/healthcare" },
-      { label: "Telecommunication & MVNOs", href: "/telecom-mvnos" },
+      { label: "Telecommunications & MVNOs", href: "/telecom-mvno" },
       { label: "Manufacturing", href: "/manufacturing" },
-      { label: "Energy & Utilities", href: "/energy-utilities" },
-      { label: "Retail & Commerce", href: "/retail-commerce" },
+      { label: "Energy & utilities", href: "/energy-utilities" },
+      { label: "Retail & commerce", href: "/retail-commerce" },
       {
-        label: "Government & Public Sector",
+        label: "Government & public sector",
         href: "/government-public-sector",
       },
-      { label: "All Industries", href: "/all-industries" },
-      { label: "Industry Solutions", href: "/industry-solutions" },
+      { label: "All industries", href: "/all-industries" },
+      { label: "Industry solutions", href: "/industry-solutions" },
     ],
   },
+];
+
+const NAV_ROW_TWO: FooterColumn[] = [
   {
-    title: "Trust",
+    title: "Trust Center",
     links: [
       { label: "Trust Center", href: "/trust-center" },
-      { label: "Security Overview", href: "/security-overview" },
-      { label: "Compliance Overview", href: "/compliance-overview" },
-      { label: "Data Residency", href: "/data-residency" },
-      { label: "Privacy Architecture", href: "/privacy-architecture" },
-      { label: "Evidence Architecture", href: "/evidence-architecture" },
+      { label: "Security overview", href: "/security-overview" },
+      { label: "Compliance overview", href: "/compliance-overview" },
+      { label: "Data residency", href: "/data-residency" },
+      { label: "Privacy architecture", href: "/privacy-architecture" },
+      { label: "Evidence architecture", href: "/evidence-architecture" },
+      { label: "Responsible AI", href: "/responsible-ai" },
       { label: "Accessibility", href: "/accessibility" },
-      { label: "Certifications", href: "/certifications" },
+      { label: "Certifications & assurance", href: "/certifications" },
       { label: "Policies", href: "/trust/policies" },
-      { label: "System Status", href: "/trust-system-status" },
+      { label: "System status", href: "/trust-system-status" },
     ],
   },
   {
     title: "Resources",
     links: [
-      { label: "Resource Center", href: "/resources-center" },
-      { label: "Executive Briefs", href: "/executive-briefs" },
+      { label: "Resource center", href: "/resources-center" },
+      { label: "Executive briefs", href: "/executive-briefs" },
       { label: "Documentation", href: "/documentation" },
-      { label: "Knowledge Base", href: "/knowledge-base" },
-      { label: "Training Academy", href: "/training-academy" },
-      { label: "Webinars & Events", href: "/webinars-events" },
-      { label: "Case Studies", href: "/case-studies" },
-      { label: "Blog & Insights", href: "/blog-insights" },
-      { label: "Templates & Tools", href: "/templates-tools" },
-      { label: "Support Center", href: "/support-center" },
+      { label: "Knowledge base", href: "/knowledge-base" },
+      { label: "Training academy", href: "/training-academy" },
+      { label: "Webinars & events", href: "/webinars-events" },
+      { label: "Case studies", href: "/case-studies" },
+      { label: "Customer stories", href: "/customer-stories" },
+      { label: "Blog & insights", href: "/blog-insights" },
+      { label: "Templates & tools", href: "/templates-tools" },
     ],
   },
   {
-    title: "Company",
+    title: "Company & partners",
     links: [
       { label: "About ZoikoSuite", href: "/about" },
-      { label: "Founder's Vision", href: "/founders-vision" },
+      { label: "Founder\u2019s vision", href: "/founders-vision" },
       { label: "Leadership", href: "/leadership" },
       { label: "Partners", href: "/partners" },
       { label: "Careers", href: "/careers" },
       { label: "Newsroom", href: "/newsroom" },
       { label: "Zoiko Tech", href: "/zoiko-tech" },
       { label: "Zoiko Group", href: "/zoiko-group" },
-      { label: "Investor Relations", href: "/investor-relations" },
+      { label: "Investor relations", href: "/investor-relations" },
       { label: "Sustainability", href: "/sustainability" },
     ],
   },
-];
-
-type Office = {
-  eyebrow: string;
-  name: string;
-  addressLines: string[];
-  contacts: FooterLink[];
-};
-
-const OFFICES: Office[] = [
   {
-    eyebrow: "Global headquarters",
-    name: "Zoiko Tech Inc.",
-    addressLines: [
-      "1401 21st Street, Suite R",
-      "Sacramento, CA 95811",
-      "United States",
-    ],
-    contacts: [
+    title: "Support & sales",
+    links: [
+      { label: "Pricing", href: "/pricing" },
+      { label: "Book demo", href: "/book-demo" },
+      { label: "Sign in", href: "/sign-in" },
+      { label: "Support center", href: "/support-center" },
       { label: "Enterprise sales", href: "/enterprise-sales" },
-      { label: "Corporate enquiries", href: "/corporate-enquiries" },
-      { label: "Media enquiries", href: "/media-enquiries" },
-      { label: "Partner enquiries", href: "/partner-enquiries" },
-    ],
-  },
-  {
-    eyebrow: "European headquarters",
-    name: "Zoiko Tech",
-    addressLines: [
-      "167–169 Great Portland Street, 5th Floor",
-      "London W1W 5PF",
-      "United Kingdom",
-    ],
-    contacts: [
+      { label: "Corporate inquiries", href: "/corporate-enquiries" },
+      { label: "Media inquiries", href: "/media-enquiries" },
+      { label: "Partner inquiries", href: "/partner-enquiries" },
       {
         label: "European enterprise sales",
         href: "/european-enterprise-sales",
       },
       {
-        label: "UK and European partnerships",
+        label: "UK & European partnerships",
         href: "/uk-european-partnerships",
       },
-      {
-        label: "Privacy and data protection",
-        href: "/privacy-data-protection",
-      },
       { label: "Regional support", href: "/regional-support" },
+      { label: "Privacy & data protection", href: "/privacy-data-protection" },
     ],
   },
 ];
 
-const LEGAL_LINKS: FooterLink[] = [
+const SOCIAL_LINKS: (FooterLink & { external?: boolean })[] = [
+  { label: "LinkedIn", href: "https://linkedin.com/", external: true },
+  { label: "X", href: "https://twitter.com/", external: true },
+  { label: "YouTube", href: "https://youtube.com/", external: true },
+  { label: "GitHub", href: "https://github.com/", external: true },
+  { label: "RSS", href: "/blog-insights" },
+];
+
+type Headquarters = {
+  title: string;
+  lines: string[];
+};
+
+const HEADQUARTERS: Headquarters[] = [
+  {
+    title: "Global Headquarters",
+    lines: [
+      "1401 21st Street, Suite R",
+      "Sacramento, CA 95811",
+      "United States",
+    ],
+  },
+  {
+    title: "European Headquarters",
+    lines: [
+      "167\u2013169 Great Portland Street",
+      "5th Floor, London W1W 5PF",
+      "United Kingdom",
+    ],
+  },
+  {
+    title: "Pan-African Headquarters",
+    lines: [
+      "9th Floor, 5th Street, Sandhurst",
+      "Sandton, Johannesburg, Gauteng 2196",
+      "South Africa",
+    ],
+  },
+  {
+    title: "Pan-Asian Headquarters",
+    lines: [
+      "17, 2nd Floor, 7th Main Road, II Stage",
+      "Hoysala Nagar, Indiranagar, Bengaluru",
+      "North",
+      "Bengaluru, Karnataka 560038",
+      "India",
+    ],
+  },
+];
+
+const TERMS_LINKS_ROW_1: FooterLink[] = [
   { label: "Terms of Service", href: "/terms-of-service" },
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Cookie Policy", href: "/cookie-policy" },
   { label: "Cookie Preferences", href: "/cookie-preferences" },
+];
+
+const TERMS_LINKS_ROW_2: FooterLink[] = [
   { label: "Data Processing Agreement", href: "/dpa" },
   { label: "Subprocessor List", href: "/subprocessor-list" },
   { label: "Acceptable Use Policy", href: "/acceptable-use-policy" },
   { label: "Accessibility Statement", href: "/accessibility-statement" },
-  { label: "Responsible Ai", href: "/responsible-ai" },
+];
+
+const GOVERNANCE_LINKS: FooterLink[] = [
+  { label: "Responsible AI", href: "/responsible-ai" },
   { label: "Security Disclosure", href: "/security-disclosure" },
   { label: "Legal Notices", href: "/legal-notices" },
   { label: "Trademark Guidelines", href: "/trademark-guidelines" },
   { label: "Licenses", href: "/licenses" },
+  { label: "Modern Slavery Statement", href: "/modern-slavery-statement" },
   {
-    label: "Modern Slavery Statement",
-    href: "/modern-slavery-statement",
+    label: "Whistleblowing & Ethics Reporting",
+    href: "/whistleblowing-ethics-reporting",
   },
 ];
 
@@ -227,131 +262,143 @@ const PRIVACY_LINKS: FooterLink[] = [
     href: "/do-not-sell-or-share",
   },
   { label: "Consumer Rights Request", href: "/consumer-rights" },
-  {
-    label: "Whistleblowing and Ethics Reporting",
-    href: "/whistleblowing-ethics-reporting",
-  },
 ];
 
-type IconType = React.ComponentType<{ className?: string }>;
-
-/** Circled "R" (registered mark). Lucide has no equivalent, so this is
- *  drawn with the same stroke style as the Lucide icons. */
-const LuRegistered: IconType = ({ className }) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-    aria-hidden="true"
-  >
-    <circle cx="12" cy="12" r="10" />
-    <path d="M9.5 16.5V7.5h3.25a2.5 2.5 0 0 1 0 5H9.5" />
-    <path d="M12.75 12.5l2.25 4" />
-  </svg>
-);
-
-type FinePrintBlock = {
-  eyebrow: string;
-  Icon: IconType;
-  body: React.ReactNode;
+type DisclosureBlock = {
+  title: string;
+  body: string;
 };
 
-const FINE_PRINT: FinePrintBlock[] = [
+const DISCLOSURES: DisclosureBlock[] = [
   {
-    eyebrow: "Copyright",
-    Icon: LuCopyright,
-    body: "© 2026 Zoiko Suite Inc. All rights reserved.",
+    title: "Product & group",
+    body: "ZoikoSuite is a governed business operations intelligence platform developed and operated by Zoiko Tech, a Zoiko Group company.",
   },
   {
-    eyebrow: "Product and group",
-    Icon: LuBuilding2,
-    body: "ZoikoSuite® is a governed business operations intelligence platform developed and operated by Zoiko Tech, a Zoiko Group company.",
+    title: "Trademarks",
+    body: "ZoikoSuite, Zoiko Tech, Zoiko Group and their respective logos are trademarks of their respective owners. Other marks belong to their respective owners.",
   },
   {
-    eyebrow: "Trademark",
-    Icon: LuRegistered,
-    body: "ZoikoSuite, Zoiko Tech, Zoiko Group, their respective logos, product names, and related marks are trademarks or registered trademarks of their respective owners. Other names and marks may be the property of their respective owners.",
+    title: "Availability",
+    body: "Features, deployment options, jurisdictional coverage and integrations vary by plan, configuration and availability. Roadmap content is not a commitment.",
   },
   {
-    eyebrow: "Availability",
-    Icon: LuSettings,
-    body: "Product descriptions, architecture statements, roadmap references, jurisdiction coverage, compliance capabilities, security controls, integrations, and deployment options may describe planned, configurable, or market-dependent functionality and do not constitute a guarantee of future availability.",
+    title: "Standards & assurance",
+    body: "References to standards, frameworks and control objectives do not establish certification or attestation. See verified assurance details in the Trust Center.",
   },
   {
-    eyebrow: "Standards and certifications",
-    Icon: LuFileBadge,
-    body: "References to standards, frameworks, and control objectives describe design targets or alignment unless an independently verified certification or attestation is expressly stated.",
+    title: "Professional advice",
+    body: "ZoikoSuite does not provide legal, tax, accounting, audit, investment or other regulated professional advice.",
   },
   {
-    eyebrow: "Professional advice",
-    Icon: LuScale,
-    body: "ZoikoSuite does not provide legal, tax, accounting, audit, investment, employment, or other regulated professional advice.",
+    title: "Institutional statement",
+    body: "Governed Business Operations Intelligence \u2014 built to support organizations across entities, jurisdictions, functions and regulatory regimes.",
   },
-  {
-    eyebrow: "Locations",
-    Icon: LuGlobe,
-    body: "Global Headquarters: 1401 21st Street, Suite R, Sacramento, CA 95811, United States. European Headquarters: 167–169 Great Portland Street, 5th Floor, London W1W 5PF, United Kingdom.",
-  },
-  {
-    eyebrow: "Institutional statement",
-    Icon: LuUsers,
-    body: (
-      <>
-        <span className="font-semibold text-white/[81.2%]">
-          Governed Business Operations Intelligence
-        </span>
-        <span className="text-white/[63.2%]">
-          {" "}
-          — built for organizations operating across entities, jurisdictions,
-          functions, and regulatory regimes.
-        </span>
-      </>
-    ),
-  },
-];
-
-type SocialLink = {
-  label: string;
-  href: string;
-  Icon: React.ComponentType<{ className?: string }>;
-};
-
-const SOCIAL_LINKS: SocialLink[] = [
-  { label: "X (Twitter)", href: "https://twitter.com/", Icon: FaXTwitter },
-  { label: "LinkedIn", href: "https://linkedin.com/", Icon: FaLinkedin },
-  { label: "GitHub", href: "https://github.com/", Icon: FaGithub },
-  { label: "YouTube", href: "https://youtube.com/", Icon: FaYoutube },
-  { label: "Blog RSS", href: "/resources/blog-and-insights", Icon: LuRss },
-  { label: "Language", href: "#", Icon: LuGlobe },
 ];
 
 // ---------------------------------------------------------------------------
-// Small building blocks
+// Icons (exact paths from Figma)
 // ---------------------------------------------------------------------------
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
+function ArrowRightWhiteIcon() {
   return (
-    <div className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#D0AA55]">
-      {children}
-    </div>
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 17 17"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      <path
+        d="M2.83398 8.5H13.459"
+        stroke="white"
+        strokeWidth="1.41667"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M9.20898 4.25L13.459 8.5L9.20898 12.75"
+        stroke="white"
+        strokeWidth="1.41667"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 
+function GlobeGoldIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 18 18"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      <path
+        d="M16.125 9C16.125 12.935 12.935 16.125 9 16.125C5.06497 16.125 1.875 12.935 1.875 9C1.875 5.06497 5.06497 1.875 9 1.875C12.935 1.875 16.125 5.06497 16.125 9Z"
+        stroke="#CFA855"
+        strokeWidth="1.2"
+      />
+      <path
+        d="M1.875 9H16.125M9 1.875C10.95 3.975 11.925 6.375 11.925 9C11.925 11.625 10.95 14.025 9 16.125C7.05 14.025 6.075 11.625 6.075 9C6.075 6.375 7.05 3.975 9 1.875Z"
+        stroke="#CFA855"
+        strokeWidth="1.2"
+      />
+    </svg>
+  );
+}
+
+function ArrowRightGoldIcon() {
+  return (
+    <svg
+      width="15"
+      height="15"
+      viewBox="0 0 15 15"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      <path
+        d="M2.5 7.5H11.875"
+        stroke="#CFA855"
+        strokeWidth="1.25"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M8.125 3.75L11.875 7.5L8.125 11.25"
+        stroke="#CFA855"
+        strokeWidth="1.25"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Sub-components
+// ---------------------------------------------------------------------------
+
 function NavColumn({ column }: { column: FooterColumn }) {
   return (
-    <div className="flex min-w-[9rem] flex-1 flex-col gap-3">
-      <Eyebrow>{column.title}</Eyebrow>
-      <ul className="flex flex-col">
+    <div className="flex flex-col">
+      <h3 className="text-[19px] font-semibold leading-[1.2] tracking-[-0.005em] text-[#CFA855]">
+        {column.title}
+      </h3>
+      <ul className="mt-[9px] flex flex-col">
         {column.links.map((link) => (
-          <li key={link.label}>
+          <li key={link.label} className="leading-[22.5px]">
             <Link
               href={link.href}
-              className="inline-block min-h-8 py-1.5 text-sm leading-6 text-slate-400 transition-colors hover:text-white"
+              className="block text-[15px] font-normal leading-[22.5px] tracking-[0.012em] text-[#C9D4DC] transition-colors hover:text-white"
             >
               {link.label}
             </Link>
@@ -362,79 +409,20 @@ function NavColumn({ column }: { column: FooterColumn }) {
   );
 }
 
-function OfficeBlock({ office }: { office: Office }) {
+function LegalInlineList({ links }: { links: FooterLink[] }) {
   return (
-    <div className="flex w-full max-w-sm flex-col gap-3">
-      <Eyebrow>{office.eyebrow}</Eyebrow>
-      <address className="text-sm not-italic leading-6 text-white/[81.2%]">
-        {office.name}
-        <br />
-        {office.addressLines.map((line, i) => (
-          <span key={i}>
-            {line}
-            <br />
-          </span>
-        ))}
-      </address>
-      <div className="flex flex-wrap gap-x-4 gap-y-2">
-        {office.contacts.map((contact) => (
+    <ul className="flex flex-wrap items-center gap-x-[21.5px] gap-y-1 lg:gap-y-0">
+      {links.map((link) => (
+        <li key={link.label} className="leading-[22.5px]">
           <Link
-            key={contact.label}
-            href={contact.href}
-            className="border-b border-white/[27%] pb-px text-xs leading-5 text-white/69 transition-colors hover:border-white/50 hover:text-white"
+            href={link.href}
+            className="block text-[13.7px] font-normal leading-[22.5px] tracking-[0.006em] text-[#C5CFD7] transition-colors hover:text-white"
           >
-            {contact.label}
+            {link.label}
           </Link>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function LegalLinkRow({
-  links,
-  tone = "muted",
-}: {
-  links: FooterLink[];
-  tone?: "muted" | "light";
-}) {
-  const textClass =
-    tone === "muted"
-      ? "text-slate-400 hover:text-white"
-      : "text-slate-400 hover:text-white";
-
-  return (
-    <div className="flex flex-wrap items-center justify-center">
-      {links.map((link, i) => (
-        <Link
-          key={link.label}
-          href={link.href}
-          className={`min-h-9 border-white/23 px-2.5 py-2 text-sm leading-5 transition-colors ${textClass} ${
-            i !== links.length - 1 ? "border-r" : ""
-          }`}
-        >
-          {link.label}
-        </Link>
+        </li>
       ))}
-    </div>
-  );
-}
-
-/** NEW: single fine-print block (gold icon box + mono eyebrow + body). */
-function FinePrintItem({ block }: { block: FinePrintBlock }) {
-  const { Icon } = block;
-  return (
-    <div className="flex items-start gap-3">
-      <div className="flex size-10 flex-shrink-0 items-center justify-center rounded-lg border border-[#C09442]">
-        <Icon className="size-5 text-[#C09442]" />
-      </div>
-      <div className="flex min-w-0 flex-col gap-1">
-        <div className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#5F7E90]">
-          {block.eyebrow}
-        </div>
-        <p className="text-sm leading-6 text-[#8CA6B4]">{block.body}</p>
-      </div>
-    </div>
+    </ul>
   );
 }
 
@@ -444,86 +432,231 @@ function FinePrintItem({ block }: { block: FinePrintBlock }) {
 
 export default function Footer() {
   return (
-    <footer className="bg-[#08222F] text-white">
-      <div className="mx-auto max-w-[1440px] px-6 py-16 sm:px-10 lg:px-[110px]">
-        {/* Top: brand + nav columns */}
-        <div className="flex flex-col gap-12 lg:flex-row lg:justify-between">
-          {/* Brand block */}
-          <div className="flex w-full max-w-sm flex-shrink-0 flex-col gap-6">
+    <footer className="w-full bg-[#081F2F] font-[family-name:var(--font-inter),Inter,sans-serif] text-white">
+      {/* Top white brand & CTA band */}
+      <div className="w-full border-t-[2.4px] border-[#C4A356] bg-white">
+        <div className="mx-auto flex max-w-[1536px] flex-col items-start gap-6 px-6 py-6 sm:px-10 md:flex-row md:flex-wrap md:items-center md:justify-between lg:min-h-[128px] lg:flex-nowrap lg:px-[78px] lg:py-0">
+          <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-[42px]">
             <Link
               href="/"
               aria-label="ZoikoSuite home"
-              className="inline-block"
+              className="block shrink-0"
             >
-              <div className="flex w-56 items-center rounded-lg bg-white px-4 py-3">
-                <Image
-                  src="/zoikosuite-logo.webp"
-                  alt="ZoikoSuite Logo"
-                  width={192}
-                  height={33}
-                  className="h-auto w-full object-contain"
-                />
-              </div>
+              <Image
+                src="/images/footer/zoikosuite-footer-logo.svg"
+                alt="ZoikoSuite"
+                width={208}
+                height={92}
+                className="h-[92px] w-[208px] object-contain"
+              />
             </Link>
 
-            <p className="max-w-sm text-sm leading-6 text-white/[63.2%]">
-              Governed Business Operations Intelligence Platform.
-              <br />A Zoiko Tech platform. A Zoiko Group company.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-2">
-              {SOCIAL_LINKS.map(({ label, href, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  target={href.startsWith("http") ? "_blank" : undefined}
-                  rel={
-                    href.startsWith("http") ? "noopener noreferrer" : undefined
-                  }
-                  className="flex size-11 items-center justify-center rounded-[10px] outline outline-1 outline-offset-[-1px] outline-white/25 transition-colors hover:bg-[#1A4670] hover:outline-[#1A4670]"
-                >
-                  <Icon className="size-4 text-slate-400" />
-                </a>
-              ))}
-            </div>
-
-            {/* Offices */}
-            <div className="flex flex-col gap-8 pt-4">
-              {OFFICES.map((office) => (
-                <OfficeBlock key={office.eyebrow} office={office} />
-              ))}
+            <div className="flex flex-col lg:max-w-none">
+              <h2 className="text-[18.4px] font-bold leading-[1.2] tracking-[-0.005em] text-[#1F313C] lg:whitespace-nowrap">
+                Governed Business Operations Intelligence Platform
+              </h2>
+              <p className="mt-[6px] text-[14.6px] font-normal leading-[1.25] tracking-[0.022em] text-[#6E7B85]">
+                A Zoiko Tech platform. A Zoiko Group company.
+              </p>
             </div>
           </div>
 
-          {/* Nav columns */}
+          <div className="flex flex-wrap items-center gap-[15px] lg:ml-auto lg:shrink-0">
+            <Link
+              href="/book-demo"
+              className="inline-flex h-[48px] w-[152px] items-center justify-center gap-[22px] rounded-[4px] bg-[#CCA347] px-[15px] text-[14.6px] font-semibold leading-none text-white transition-colors hover:bg-[#B8913A]"
+            >
+              <span>Book demo</span>
+              <ArrowRightWhiteIcon />
+            </Link>
+            <Link
+              href="/enterprise-sales"
+              className="inline-flex h-[48px] w-[166px] items-center justify-center rounded-[4px] border-[0.8px] border-[#DCE2E6] bg-white text-[14.6px] font-semibold leading-none text-[#1F313C] transition-colors hover:border-[#1F313C]/40 hover:bg-[#F7F9FA]"
+            >
+              Contact sales
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Main navigation section */}
+      <div className="mx-auto max-w-[1536px] px-6 pb-[10px] sm:px-10 lg:px-[78px]">
+        {/* Utility bar: Global coverage & social links */}
+        <div className="flex min-h-[56px] flex-col items-start justify-between gap-3 border-b-[0.8px] border-[#2E4757] py-3 sm:flex-row sm:items-center sm:py-0">
+          <a
+            href="#zoiko-group-headquarters"
+            className="inline-flex items-center gap-[9px] text-[15.6px] font-semibold leading-none text-[#CFA855] transition-opacity hover:opacity-85"
+          >
+            <GlobeGoldIcon />
+            <span>Global coverage</span>
+            <span className="ml-[8px] inline-flex items-center">
+              <ArrowRightGoldIcon />
+            </span>
+          </a>
+
+          <ul
+            aria-label="Social links"
+            className="flex flex-wrap items-center text-[14.8px] font-normal leading-[18px] tracking-[0.01em] text-[#E3E9ED]"
+          >
+            {SOCIAL_LINKS.map((item, idx) => (
+              <li key={item.label} className="inline-flex items-center">
+                {idx > 0 && (
+                  <span
+                    aria-hidden="true"
+                    className="mx-[9px] text-[#9FB0BC]"
+                  >
+                    ·
+                  </span>
+                )}
+                {item.external ? (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors hover:text-[#CFA855]"
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  <Link
+                    href={item.href}
+                    className="transition-colors hover:text-[#CFA855]"
+                  >
+                    {item.label}
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Navigation row 1: Platform, Products, Solutions, Industries */}
+        <nav
+          aria-label="Platform, products, solutions and industries"
+          className="grid grid-cols-1 gap-x-8 gap-y-8 pb-[8px] pt-[22px] sm:grid-cols-2 lg:grid-cols-[365fr_365fr_364fr_286fr] lg:gap-x-0 lg:gap-y-0"
+        >
+          {NAV_ROW_ONE.map((column) => (
+            <div key={column.title} className="lg:min-h-[302px] lg:pr-4">
+              <NavColumn column={column} />
+            </div>
+          ))}
+        </nav>
+
+        {/* Navigation row 2: Trust Center, Resources, Company & partners, Support & sales */}
+        <nav
+          aria-label="Trust, resources, company and support"
+          className="grid grid-cols-1 gap-x-8 gap-y-8 border-t-[0.8px] border-[#2E4757] pb-[8px] pt-[23px] sm:grid-cols-2 lg:grid-cols-[365fr_365fr_364fr_286fr] lg:gap-x-0 lg:gap-y-0"
+        >
+          {NAV_ROW_TWO.map((column) => (
+            <div key={column.title} className="lg:min-h-[302px] lg:pr-4">
+              <NavColumn column={column} />
+            </div>
+          ))}
+        </nav>
+      </div>
+
+      {/* Zoiko Group headquarters band */}
+      <section
+        id="zoiko-group-headquarters"
+        aria-labelledby="footer-hq-heading"
+        className="w-full scroll-mt-24 border-t-[0.8px] border-[#9E9774] bg-[#11374C] pb-[27px] pt-[22px]"
+      >
+        <div className="mx-auto max-w-[1536px] px-6 sm:px-10 lg:px-[78px]">
+          <h2
+            id="footer-hq-heading"
+            className="text-[23.5px] font-bold leading-[1.2] tracking-[-0.01em] text-white"
+          >
+            Zoiko Group headquarters
+          </h2>
+
+          <div className="mt-[11px] grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-[347fr_365fr_365fr_303fr] lg:gap-x-0 lg:gap-y-0">
+            {HEADQUARTERS.map((hq, idx) => (
+              <div
+                key={hq.title}
+                className={
+                  idx === 0
+                    ? "lg:min-h-[128px] lg:pr-[20px]"
+                    : idx === HEADQUARTERS.length - 1
+                      ? "border-[#3B6074] lg:min-h-[128px] lg:border-l-[0.8px] lg:pl-[17px]"
+                      : "border-[#3B6074] lg:min-h-[128px] lg:border-l-[0.8px] lg:pl-[17px] lg:pr-[20px]"
+                }
+              >
+                <h3 className="text-[16px] font-semibold leading-[1.25] text-[#CFA855]">
+                  {hq.title}
+                </h3>
+                <address className="mt-[9px] not-italic text-[14.3px] font-normal leading-[20px] tracking-[0.012em] text-[#D3DCE2]">
+                  {hq.lines.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </address>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Legal links, disclosures & bottom copyright bar */}
+      <div className="mx-auto max-w-[1536px] px-6 pb-[26px] pt-[16px] sm:px-10 lg:px-[78px]">
+        {/* Legal rows */}
+        <div className="grid grid-cols-1 gap-y-[14px] border-b-[0.8px] border-[#2E4757] pb-[16px] lg:grid-cols-[232px_1fr] lg:gap-x-0">
+          <h4 className="text-[14px] font-semibold leading-[22.5px] tracking-[0.005em] text-[#CFA855]">
+            Terms &amp; policies
+          </h4>
+          <div className="flex flex-col">
+            <LegalInlineList links={TERMS_LINKS_ROW_1} />
+            <LegalInlineList links={TERMS_LINKS_ROW_2} />
+          </div>
+
+          <h4 className="text-[14px] font-semibold leading-[22.5px] tracking-[0.005em] text-[#CFA855]">
+            Governance &amp; disclosures
+          </h4>
+          <LegalInlineList links={GOVERNANCE_LINKS} />
+
+          <h4 className="text-[14px] font-semibold leading-[22.5px] tracking-[0.005em] text-[#CFA855]">
+            Privacy rights
+          </h4>
+          <LegalInlineList links={PRIVACY_LINKS} />
+        </div>
+
+        {/* Disclosure blocks */}
+        <div className="grid grid-cols-1 gap-x-8 gap-y-[24px] border-b-[0.8px] border-[#2E4757] pb-[22px] pt-[12px] sm:grid-cols-2 lg:grid-cols-[487fr_486fr_407fr] lg:gap-x-0">
+          {DISCLOSURES.map((block) => (
+            <div key={block.title} className="lg:pr-[34px]">
+              <h4 className="text-[14px] font-semibold leading-[1.25] tracking-[0.01em] text-[#CFA855]">
+                {block.title}
+              </h4>
+              <p className="mt-[4px] text-[13px] font-normal leading-[18px] tracking-[0.004em] text-[#8D9EAB]">
+                {block.body}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom bar */}
+        <div className="flex flex-col items-start justify-between gap-3 pt-[14px] sm:flex-row sm:items-center">
+          <p className="text-[13.4px] font-normal leading-[16px] tracking-[0.01em] text-[#B4C1CB]">
+            © 2026 Zoiko Tech Inc. All rights reserved.
+          </p>
+
           <nav
             aria-label="Footer"
-            className="grid flex-1 grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:max-w-3xl"
+            className="inline-flex items-center text-[13.4px] font-normal leading-[16px] tracking-[0.01em] text-[#CFA855]"
           >
-            {NAV_COLUMNS.map((column) => (
-              <NavColumn key={column.title} column={column} />
-            ))}
+            <Link href="/" className="transition-opacity hover:opacity-80">
+              ZoikoSuite™
+            </Link>
+            <span aria-hidden="true" className="mx-[10px]">
+              ·
+            </span>
+            <Link
+              href="/platform-overview"
+              className="transition-opacity hover:opacity-80"
+            >
+              Sitemap
+            </Link>
           </nav>
-        </div>
-
-        {/* Divider */}
-        <div className="my-8 h-px w-full bg-white/10" />
-
-        {/* Legal links */}
-        <div className="flex flex-col gap-2 text-center pt-2">
-          <Eyebrow>Legal</Eyebrow>
-          <div className="flex flex-col">
-            <LegalLinkRow links={LEGAL_LINKS} tone="muted" />
-            <LegalLinkRow links={PRIVACY_LINKS} tone="light" />
-          </div>
-        </div>
-
-        {/* NEW: Fine print (below Legal) */}
-        <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 border-t border-white/19 pt-10 sm:grid-cols-2 lg:grid-cols-4">
-          {FINE_PRINT.map((block) => (
-            <FinePrintItem key={block.eyebrow} block={block} />
-          ))}
         </div>
       </div>
     </footer>
